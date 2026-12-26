@@ -13,10 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: "Set up Python 3.12"
+      - name: "Set up Python 3.15"
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: "Set up uv"
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -26,8 +26,8 @@ jobs:
 
       - name: "Build"
         run: |
-          uv sync --locked --no-install-project --python 3.12
-          uv build --python 3.12
+          uv sync --locked --no-install-project --python 3.15
+          uv build --python 3.15
 
       - name: "Publish pypi"
         env:
