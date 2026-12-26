@@ -36,4 +36,4 @@ jobs:
 
       - name: "Create release"
         run: |
-          uv run --no-sync python tools/create_release.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.ref_name }} README.md
+          uv run --no-sync python .github/scripts/create_release.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.ref_name }} README.md
