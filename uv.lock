@@ -164,7 +164,6 @@ source = { editable = "." }
 dev = [
     { name = "pytest" },
     { name = "requests" },
-    { name = "ubump", marker = "python_full_version >= '3.11'" },
 ]
 
 [package.metadata]
@@ -173,7 +172,6 @@ dev = [
 dev = [
     { name = "pytest", specifier = "~=8.0.2" },
     { name = "requests", specifier = ">=2.31.0" },
-    { name = "ubump", marker = "python_full_version >= '3.11'", specifier = "~=0.1.15" },
 ]
 
 [[package]]
@@ -183,28 +181,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c0/3f/d7af728f075fb08564c5949a9c95e44352e23dee646869fa104a3b2060a3/tomli-2.0.1.tar.gz", hash = "sha256:de526c12914f0c550d15924c62d72abc48d6fe7364aa87328337a31007fe8a4f", size = 15164, upload-time = "2022-02-08T10:54:04.006Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/97/75/10a9ebee3fd790d20926a90a2547f0bf78f371b2f13aa822c759680ca7b9/tomli-2.0.1-py3-none-any.whl", hash = "sha256:939de3e7a6161af0c887ef91b7d41a53e7c5a1ca976325f429cb46ea9bc30ecc", size = 12757, upload-time = "2022-02-08T10:54:02.017Z" },
-]
-
-[[package]]
-name = "tomlkit"
-version = "0.12.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7d/49/4c0764898ee67618996148bdba4534a422c5e698b4dbf4001f7c6f930797/tomlkit-0.12.4.tar.gz", hash = "sha256:7ca1cfc12232806517a8515047ba66a19369e71edf2439d0f5824f91032b6cc3", size = 191162, upload-time = "2024-02-27T04:05:35.87Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/07/fa/c96545d741f2fd47f565e4e06bfef0962add790cb9c2289d900102b55eca/tomlkit-0.12.4-py3-none-any.whl", hash = "sha256:5cd82d48a3dd89dee1f9d64420aa20ae65cfbd00668d6f094d7578a78efbb77b", size = 37680, upload-time = "2024-02-27T04:05:34.579Z" },
-]
-
-[[package]]
-name = "ubump"
-version = "0.1.15"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-    { name = "tomlkit" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/91/a7/667ae26afd67bdcaabaab9908d9fcd85ddb8671bb5407eaead7052da36ce/ubump-0.1.15.tar.gz", hash = "sha256:839402ff31b0eee463d9b542873af43cc91cefa1ed8a8ec2b611ed08276b358d", size = 6272, upload-time = "2024-04-17T13:42:35.837Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/62/61/379ae959a58b44a69aa7cd18460065b3b1e5987192cc9888490b3e7bac9f/ubump-0.1.15-py3-none-any.whl", hash = "sha256:405907f6ebb222140c8345096ad066d5868aa2f63afe1c49f9e19e5b6aba4a76", size = 7530, upload-time = "2024-04-17T13:42:32.845Z" },
 ]
 
 [[package]]

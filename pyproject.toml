@@ -43,15 +43,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest~=8.0.2",
-    "ubump~=0.1.15; python_version >= '3.11'",
     "requests>=2.31.0",
 ]
 
 [tool.uv.build-backend]
 source-include = ["tests/**"]
-
-[tool.ubump]
-template = "v${major}.${minor}.${patch}"
-message = "Bump to ${version}"
-tag = true
-files = ["src/snowflake_id/__init__.py"]
