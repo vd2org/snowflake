@@ -8,16 +8,25 @@ See [here](https://en.wikipedia.org/wiki/Snowflake_ID) for additional informatio
 
 Python 3.8 and above. No additional dependencies.
 
+## Licensing
+
+Snowflake is released under the MIT License (see LICENSE-MIT) or Apache 2.0 (see LICENSE-APACHE) at your option.
+
 ### Installation
 
 `pip install snowflake-id`
+
+### Breaking change in 2.0
+
+> When upgrading from 1.x, replace `from snowflake import ...` with
+> `from snowflake_id import ...`.
 
 ## Usage
 
 ### Using generator
 
 ```python
-from snowflake import SnowflakeGenerator
+from snowflake_id import SnowflakeGenerator
 
 gen = SnowflakeGenerator(42)
 
@@ -40,7 +49,7 @@ for i in range(100):
 ### Parse snowflake id
 
 ```python
-from snowflake import Snowflake
+from snowflake_id import Snowflake
 
 sf = Snowflake.parse(856165981072306191, 1288834974657)
 
@@ -70,7 +79,7 @@ int(sf) = 856165981072306191
 ### Load generator state
 
 ```python
-from snowflake import SnowflakeGenerator, Snowflake
+from snowflake_id import SnowflakeGenerator, Snowflake
 
 sf = Snowflake.parse(856165981072306191, 1288834974657)
 gen = SnowflakeGenerator.from_snowflake(sf)

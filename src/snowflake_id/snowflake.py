@@ -1,14 +1,14 @@
-# Copyright (C) 2021-2024 by Vd.
+# Copyright (C) 2021-2026 by Vd.
 # This file is part of Snowflake package.
-# Snowflake is released under the MIT License (see LICENSE).
+# Snowflake is released under the MIT License (see LICENSE-MIT) or Apache 2.0 (see LICENSE-APACHE) at your option.
 
 
 from dataclasses import dataclass
+from datetime import datetime, timedelta, tzinfo
 from time import time
 from typing import Optional
-from datetime import datetime, timedelta, tzinfo
 
-__all__ = ('Snowflake', 'SnowflakeGenerator', 'MAX_TS', 'MAX_INSTANCE', 'MAX_SEQ')
+__all__ = ('MAX_INSTANCE', 'MAX_SEQ', 'MAX_TS', 'Snowflake', 'SnowflakeGenerator')
 
 MAX_TS = 0b11111111111111111111111111111111111111111
 MAX_INSTANCE = 0b1111111111
@@ -24,7 +24,7 @@ class Snowflake:
 
     def __post_init__(self):
         if self.epoch < 0:
-            raise ValueError(f"epoch must be greater than 0!")
+            raise ValueError("epoch must be greater than 0!")
 
         if self.timestamp < 0 or self.timestamp > MAX_TS:
             raise ValueError(f"timestamp must not be negative and must be less than {MAX_TS}!")
@@ -77,8 +77,8 @@ class SnowflakeGenerator:
         current = (time() * 1000.).__int__()
 
         if current - epoch >= MAX_TS:
-            raise OverflowError(f"The maximum current timestamp has been reached in selected epoch,"
-                                f"so Snowflake cannot generate more IDs!")
+            raise OverflowError("The maximum current timestamp has been reached in selected epoch,"
+                                "so Snowflake cannot generate more IDs!")
 
         timestamp = timestamp or current
 
@@ -115,8 +115,8 @@ class SnowflakeGenerator:
         current = (time() * 1000.).__int__() - self._epo
 
         if current >= MAX_TS:
-            raise OverflowError(f"The maximum current timestamp has been reached in selected epoch,"
-                                f"so Snowflake cannot generate more IDs!")
+            raise OverflowError("The maximum current timestamp has been reached in selected epoch,"
+                                "so Snowflake cannot generate more IDs!")
 
         if self._ts == current:
             if self._seq == MAX_SEQ:

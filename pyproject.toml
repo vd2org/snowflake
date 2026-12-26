@@ -14,13 +14,15 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Software Development :: User Interfaces",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 authors = [
     {name = "vd", email = "snowflake@vd2.org"},
@@ -28,7 +30,8 @@ authors = [
 dependencies = []
 requires-python = ">=3.8,<4.0"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 
 [project.urls]
 homepage = "https://github.com/vd2org/snowflake"
@@ -36,21 +39,21 @@ repository = "https://github.com/vd2org/snowflake.git"
 issues = "https://github.com/vd2org/snowflake/issues"
 
 [build-system]
-requires = ["pdm-backend"]
-build-backend = "pdm.backend"
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
 
-[tool.pdm]
-distribution = true
-
-[tool.pdm.dev-dependencies]
+[dependency-groups]
 dev = [
     "pytest~=8.0.2",
     "ubump~=0.1.15; python_version >= '3.11'",
     "requests>=2.31.0",
 ]
 
+[tool.uv.build-backend]
+source-include = ["tests/**"]
+
 [tool.ubump]
 template = "v${major}.${minor}.${patch}"
 message = "Bump to ${version}"
 tag = true
-files = ["src/snowflake/__init__.py"]
+files = ["src/snowflake_id/__init__.py"]

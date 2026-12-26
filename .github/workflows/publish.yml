@@ -11,31 +11,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: "Set up Python 3.12"
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: "Install dependencies"
-        run: |
-          python3 -m pip install --upgrade pip
-          pip3 install pdm
+      - name: "Set up uv"
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
 
       - name: "Build"
         run: |
-          pdm install --no-self
-          pdm build
+          uv sync --locked --no-install-project --python 3.12
+          uv build --python 3.12
 
       - name: "Publish pypi"
         env:
-          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
-        run: |
-          pdm config repository.pypi.username "__token__"
-          pdm config repository.pypi.password "$PYPI_TOKEN"
-          pdm publish
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
+        run: uv publish
 
       - name: "Create release"
         run: |
-          pdm run python tools/create_release.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.ref_name }} README.md
+          uv run --no-sync python tools/create_release.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.ref_name }} README.md

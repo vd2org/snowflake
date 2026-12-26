@@ -1,14 +1,13 @@
-# Copyright (C) 2021-2024 by Vd.
+# Copyright (C) 2021-2026 by Vd.
 # This file is part of Snowflake package.
-# Snowflake is released under the MIT License (see LICENSE).
+# Snowflake is released under the MIT License (see LICENSE-MIT) or Apache 2.0 (see LICENSE-APACHE) at your option.
 
 
 from time import time
 
 import pytest
 
-from snowflake import Snowflake, SnowflakeGenerator
-from snowflake import MAX_SEQ, MAX_INSTANCE
+from snowflake_id import MAX_INSTANCE, MAX_SEQ, Snowflake, SnowflakeGenerator
 
 
 def test_generator():
