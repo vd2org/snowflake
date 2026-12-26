@@ -7,7 +7,7 @@ from .snowflake import MAX_INSTANCE, MAX_SEQ, MAX_TS, Snowflake, SnowflakeGenera
 
 __all__ = ('MAX_INSTANCE', 'MAX_SEQ', 'MAX_TS', 'VERSION', 'Snowflake', 'SnowflakeGenerator', '__version__', 'version')
 
-VERSION = "v1.0.2"
+VERSION = "2.0.0"
 __version__ = VERSION
 
 
