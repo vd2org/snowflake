@@ -80,7 +80,7 @@ class SnowflakeGenerator:
             raise OverflowError("The maximum current timestamp has been reached in selected epoch,"
                                 "so Snowflake cannot generate more IDs!")
 
-        timestamp = timestamp or current
+        timestamp = current if timestamp is None else timestamp
 
         if timestamp < 0 or timestamp > current:
             raise ValueError(f"timestamp must not be negative and must be less than {current}!")
@@ -102,7 +102,7 @@ class SnowflakeGenerator:
 
     @classmethod
     def from_snowflake(cls, sf: Snowflake) -> 'SnowflakeGenerator':
-        return cls(sf.instance, seq=sf.seq, epoch=sf.epoch, timestamp=sf.timestamp)
+        return cls(sf.instance, seq=sf.seq, epoch=sf.epoch, timestamp=sf.milliseconds)
 
     @property
     def epoch(self) -> int:
