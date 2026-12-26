@@ -4,10 +4,23 @@
 
 
 from datetime import timedelta, tzinfo
+from importlib.metadata import version as distribution_version
 
 import pytest
 
-from snowflake_id import MAX_INSTANCE, MAX_SEQ, MAX_TS, Snowflake
+from snowflake_id import (
+    MAX_INSTANCE,
+    MAX_SEQ,
+    MAX_TS,
+    VERSION,
+    Snowflake,
+    __version__,
+    version,
+)
+
+
+def test_package_version():
+    assert VERSION == __version__ == version() == distribution_version("snowflake-id")
 
 
 def test_parse():

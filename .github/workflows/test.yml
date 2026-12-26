@@ -26,8 +26,8 @@ jobs:
           version: "0.14.0"
           enable-cache: false
 
-      - name: "Install dependencies"
-        run: uv sync --locked --no-install-project --python ${{ matrix.python-version }}
+      - name: "Install project and dependencies"
+        run: uv sync --locked --python ${{ matrix.python-version }}
 
       - name: "Run tests"
         run: uv run --no-sync pytest
